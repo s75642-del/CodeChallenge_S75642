@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Semester Dean's List Eligibility Results</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif; /* changed font */
+            background-color: #e6f0fa; /* soft blue background */
+            color: #03396c; /* dark blue text */
+            margin: 20px;
+        }
+
+        h2, h4 {
+            color: #014f86; /* slightly darker blue for headings */
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #b3cde0; /* soft blue line */
+            margin: 20px 0;
+        }
+
+        form {
+            background-color: #f0f8ff; /* very light blue form background */
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+        }
+
+        input[type="text"], input[type="submit"] {
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #b3cde0;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #6699cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #336699;
+        }
+
+        p {
+            background-color: #f0f8ff;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 4px solid #6699cc;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Semester Dean's List Eligibility Results</h2>
+<hr>
+
+<!-- Student Input Form -->
+<form onsubmit="return validateForm();">
+    <label for="nameInput">Student Name:</label><br>
+    <input type="text" id="nameInput"><br><br>
+
+    <label for="creditInput">Total Credit Hours:</label><br>
+    <input type="text" id="creditInput"><br><br>
+
+    <label for="gpaInput">Current GPA (0.00 – 4.00):</label><br>
+    <input type="text" id="gpaInput"><br><br>
+
+    <input type="submit" value="Check Eligibility">
+</form>
+
+<p id="validationResult"></p>
+
+<hr>
+
+<h4>Section 03 Result</h4>
+
+<script>
+    // Function to check Dean's List eligibility
+    function checkDeanList(gpa) {
+        if (gpa >= 3.50) {
+            return "Dean's List Eligible";
+        } else {
+            return "Not Dean's List Eligible";
+        }
+    }
+
+    // Form validation function
+    function validateForm() {
+        let name = document.getElementById("nameInput").value.trim();
+        let creditHoursValue = document.getElementById("creditInput").value.trim();
+        let gpaValue = document.getElementById("gpaInput").value.trim();
+
+        // Validate student name
+        if (name === "") {
+            alert("Please enter the student's name.");
+            return false;
+        }
+
+        // Validate credit hours
+        if (creditHoursValue === "" || isNaN(creditHoursValue) || parseInt(creditHoursValue) < 0) {
+            alert("Please enter a valid number of credit hours.");
+            return false;
+        }
+
+        // Validate GPA
+        if (gpaValue === "" || isNaN(gpaValue)) {
+            alert("Please enter a valid GPA number.");
+            return false;
+        }
+
+        let gpa = parseFloat(gpaValue);
+        if (gpa < 0 || gpa > 4.0) {
+            alert("GPA must be between 0.00 and 4.00.");
+            return false;
+        }
+
+        let creditHours = parseInt(creditHoursValue);
+
+        // Display result dynamically
+        document.getElementById("validationResult").innerHTML =
+            "<p><strong>Name:</strong> " + name + "<br>" +
+            "<strong>Total Credit Hours:</strong> " + creditHours + "<br>" +
+            "<strong>Current GPA:</strong> " + gpa + "<br>" +
+            "<strong>Status:</strong> " + checkDeanList(gpa) + "</p>";
+
+        return false; // Prevent page reload
+    }
+
+    // Multi-Dimensional Array: student records
+    let studentData = [
+        ["Nurbatrisyia Aliza Binti Alias", 15, 3.75],
+        ["Maisarah Binti Husin", 12, 3.65],
+        ["Murni Rosyasmin Binti Ayob", 18, 4.00],
+        ["Nur Aina Nadhirah Binti Mohamad Nizam", 10, 3.50],
+        ["Nurul Ain Binti Mohammad", 15, 2.95]
+    ];
+
+    // Processing and Dynamic Output
+    for (let i = 0; i < studentData.length; i++) {
+        let name = studentData[i][0];
+        let creditHours = studentData[i][1];
+        let gpa = studentData[i][2];
+        let status = checkDeanList(gpa);
+
+        document.write(
+            "<p>" +
+            "<strong>Name:</strong> " + name + "<br>" +
+            "<strong>Total Credit Hours:</strong> " + creditHours + "<br>" +
+            "<strong>Current GPA:</strong> " + gpa + "<br>" +
+            "<strong>Status:</strong> " + status +
+            "</p>"
+        );
+    }
+</script>
+
+</body>
+</html>
